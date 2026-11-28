@@ -2,7 +2,7 @@
 
 import { useDeferredValue, useMemo, useState } from "react"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import type { Catalog, ProductView } from "@/features/catalog/action/queries"
+import type { Catalog } from "@/features/catalog/action/queries"
 import { filterProducts, ALL } from "@/features/catalog/lib/filter"
 import { CatalogHeader } from "./catalog-header"
 import { ProductGrid } from "./product-grid"
@@ -36,4 +36,3 @@ export function CatalogScreen({ catalog }: { catalog: Catalog }) {
   )
 }
 
-export type { ProductView }

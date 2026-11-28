@@ -55,12 +55,12 @@ export function CartBody({ cart, footer }: { cart: Cart; footer?: React.ReactNod
 /** Phone: fixed bar with the running total, opening the cart as a sheet. */
 export function CartMobileBar({
   cart,
-  totals,
+  total,
   promoSlot,
   footer,
 }: {
   cart: Cart
-  totals: number
+  total: number
   promoSlot?: React.ReactNode
   footer?: React.ReactNode
 }) {
@@ -77,7 +77,7 @@ export function CartMobileBar({
             <ShoppingCart className="size-4" aria-hidden />
             {count} item
           </span>
-          <span className="text-sm font-semibold tabular-nums">{formatRupiah(totals)}</span>
+          <span className="text-sm font-semibold tabular-nums">{formatRupiah(total)}</span>
         </DialogTrigger>
         <DialogContent className="flex h-[85dvh] max-h-[85dvh] flex-col">
           <DialogHeader className="shrink-0">

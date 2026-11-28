@@ -40,6 +40,14 @@ export function CartSidebar() {
     <PaymentBar subtotal={subtotal} total={totals.total} onPaid={setPaidReceipt} />
   )
 
+  const footer = (withPromoForm: boolean) => (
+    <div className="flex flex-col gap-3">
+      {withPromoForm && promoForm}
+      <CartSummary totals={totals} />
+      {cart.lines.length > 0 && paymentBar}
+    </div>
+  )
+
   return (
     <>
       <aside
@@ -52,28 +60,14 @@ export function CartSidebar() {
             {cart.lines.reduce((n, l) => n + l.quantity, 0)} item
           </span>
         </div>
-        <CartBody
-          cart={cart}
-          footer={
-            <div className="flex flex-col gap-3">
-              {promoForm}
-              <CartSummary totals={totals} />
-              {cart.lines.length > 0 && paymentBar}
-            </div>
-          }
-        />
+        <CartBody cart={cart} footer={footer(true)} />
       </aside>
 
       <CartMobileBar
         cart={cart}
-        totals={totals.total}
+        total={totals.total}
         promoSlot={promoForm}
-        footer={
-          <div className="flex flex-col gap-3">
-            <CartSummary totals={totals} />
-            {paymentBar}
-          </div>
-        }
+        footer={footer(false)}
       />
 
       <ReceiptModal receipt={paidReceipt} onClose={() => setPaidReceipt(null)} />

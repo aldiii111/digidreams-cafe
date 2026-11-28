@@ -59,17 +59,21 @@ Prisma 7 membaca URL dari `prisma.config.ts`, **bukan** dari blok `datasource` d
 ## Struktur
 
 ```
-app/                     route (page, layout, receipt/[invoice])
+app/
+  (pos)/                 layout (PosHeader + CartProvider + CartSidebar) + page
+  receipt/[invoice]/     halaman struk mandiri di luar (pos)
 features/
-  cart/       action/ components/ lib/
+  cart/       action/ components/ context/ lib/ types.ts
   catalog/    action/ components/ lib/
   checkout/   action/ components/ lib/
   receipt/    action/ components/
   layout/     components/
-lib/                     db, money, promo, cart, format (lintas-feature)
+lib/                     db, money, promo, format (lintas-feature)
 components/ui/           primitif shadcn
 prisma/                  schema, migrasi, seed
 ```
+
+Konvensi fitur: `action/` (server action/query), `components/` (UI), `lib/` (logika murni + test), `context/` (React provider + hook), tipe lintas-komponen di `types.ts` fitur bila tidak cocok di `lib/`.
 
 Aturan batas: `features/*` boleh mengimpor `lib/*`; `lib/*` tidak boleh mengimpor `features/*`.
 

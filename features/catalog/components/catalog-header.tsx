@@ -1,8 +1,7 @@
 "use client"
 
 import { Input } from "@/components/ui/input"
-
-const ALL = "all"
+import { ALL } from "@/features/catalog/lib/filter"
 
 export function CatalogHeader({
   query,
