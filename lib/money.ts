@@ -1,7 +1,7 @@
 export type CartLine = { price: number; quantity: number }
 
 export type PromoLike = {
-  type: string // "PERCENT" | "FIXED"
+  type: string
   value: number
   minOrder: number
   isActive: boolean
@@ -21,7 +21,6 @@ function isPromoEligible(promo: PromoLike, subtotal: number, now: Date | undefin
   return true
 }
 
-/** Pure money computation: Subtotal → Discount (clamped) → PPN 10% → Total. All amounts are whole rupiah. */
 export function computeTotals(lines: CartLine[], promo: PromoLike | null, now?: Date): Totals {
   const subtotal = lines.reduce((sum, l) => sum + l.price * l.quantity, 0)
 

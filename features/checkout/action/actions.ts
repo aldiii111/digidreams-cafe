@@ -22,7 +22,6 @@ export async function submitOrder(input: {
   const result: CheckoutResult = await checkout(prisma, safe, new Date())
   if (!result.ok) return { ok: false, message: result.message }
 
-  // Return the receipt in the same roundtrip so the dialog never fetches during render.
   const receipt = await getReceipt(result.order.invoiceNumber)
   if (!receipt) return { ok: false, message: "Struk gagal dimuat." }
 

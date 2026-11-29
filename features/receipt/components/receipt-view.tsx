@@ -9,7 +9,6 @@ function formatDate(d: Date): string {
   }).format(d)
 }
 
-/** Thermal-style receipt. Monospace body so columns align like a till printout. */
 export function Receipt({ receipt }: { receipt: ReceiptView }) {
   return (
     <div className="mx-auto w-full max-w-[80mm] font-mono text-xs leading-relaxed">

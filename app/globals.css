@@ -197,7 +197,6 @@
   }
 }
 
-/* Thermal receipt: print only the receipt sheet, at 58mm/80mm. */
 @media print {
   @page {
     size: 80mm auto;
@@ -212,8 +211,6 @@
     color: #000 !important;
   }
 
-  /* Remove the POS shell from layout entirely — hidden elements still occupy
-     space and the browser would scale the whole page down to fit it. */
   [data-print="hide"],
   [data-slot="dialog-overlay"],
   [data-slot="dialog-close"] {

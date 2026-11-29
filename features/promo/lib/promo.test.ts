@@ -1,7 +1,7 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import { checkPromo } from "./promo.ts"
-import type { PromoLike } from "./money.ts"
+import type { PromoLike } from "../types.ts"
 
 const base: PromoLike = {
   type: "PERCENT",

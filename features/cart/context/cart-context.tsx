@@ -1,7 +1,7 @@
 "use client"
 
 import { createContext, useContext } from "react"
-import { useCartState, type Cart } from "@/features/cart/lib/use-cart-state"
+import { useCartState, type Cart } from "@/features/cart/hooks/use-cart"
 
 const CartContext = createContext<Cart | null>(null)
 

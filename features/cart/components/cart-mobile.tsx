@@ -23,9 +23,6 @@ export interface CartMobileBarProps {
   children?: React.ReactNode
 }
 
-/**
- * Phone: fixed bar with the running total, opening the cart as a modal/sheet.
- */
 export function CartMobileBar({
   itemCount,
   total,

@@ -4,8 +4,8 @@ import { useState } from "react"
 import { X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import type { PromoLike } from "@/lib/money"
-import { applyPromo } from "@/features/cart/action/actions"
+import type { PromoLike } from "@/features/promo/types"
+import { applyPromo } from "@/features/promo/action/actions"
 
 export function PromoForm({
   subtotal,
@@ -72,8 +72,6 @@ export function PromoForm({
           {pending ? "Cek…" : "Apply"}
         </Button>
       </div>
-      {/* A success switches to the active view, so only rejections belong here.
-          Rendering a stale success would contradict the summary showing no discount. */}
       {message && !message.ok && (
         <p className="text-xs text-destructive" role="status">
           {message.text}

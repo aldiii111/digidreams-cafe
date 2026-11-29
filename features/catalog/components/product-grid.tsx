@@ -7,10 +7,6 @@ export interface ProductGridProps {
   className?: string
 }
 
-/**
- * ProductGrid renders the empty state when no products match,
- * or wraps the grid of product item children.
- */
 export function ProductGrid({ children, isEmpty, className }: ProductGridProps) {
   if (isEmpty) {
     return (

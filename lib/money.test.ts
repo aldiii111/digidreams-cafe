@@ -33,7 +33,7 @@ test("percent promo applies to the subtotal", () => {
   const t = computeTotals(lines, perc(10, 50_000))
   assert.equal(t.subtotal, 65_000)
   assert.equal(t.discount, 6_500)
-  assert.equal(t.tax, 5_850) // 10% of 58_500
+  assert.equal(t.tax, 5_850)
   assert.equal(t.total, 64_350)
 })
 
@@ -42,7 +42,7 @@ test("fixed promo applies as a flat amount", () => {
   const promo: PromoLike = { ...perc(0), type: "FIXED", value: 10_000 }
   const t = computeTotals(lines, promo)
   assert.equal(t.discount, 10_000)
-  assert.equal(t.tax, 2_000) // 10% of 20_000
+  assert.equal(t.tax, 2_000)
   assert.equal(t.total, 22_000)
 })
 
@@ -96,7 +96,6 @@ test("a time-limited promo is ignored when no clock is supplied", () => {
 })
 
 test("tax rounds half up on the discounted amount", () => {
-  // 10% of 35_005 = 3_500.5 -> rounds to 3_501
   const lines: CartLine[] = [{ price: 35_005, quantity: 1 }]
   assert.equal(computeTotals(lines, null).tax, 3_501)
 })

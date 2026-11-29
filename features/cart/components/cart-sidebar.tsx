@@ -4,7 +4,7 @@ import { useMemo, useState } from "react"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Separator } from "@/components/ui/separator"
 import { computeTotals } from "@/lib/money"
-import { revalidatePromo } from "@/lib/promo-revalidate"
+import { revalidatePromo } from "@/features/promo/lib/promo-revalidate"
 import { useCart } from "@/features/cart/context/cart-context"
 import { PaymentBar } from "@/features/checkout/components/payment-bar"
 import { ReceiptModal } from "@/features/receipt/components/receipt-modal"
@@ -13,7 +13,7 @@ import { CartItem } from "./cart-item"
 import { CartList } from "./cart-list"
 import { CartMobileBar } from "./cart-mobile"
 import { CartSummary } from "./cart-summary"
-import { PromoForm } from "./promo-form"
+import { PromoForm } from "@/features/promo/components/promo-form"
 
 export function CartSidebar() {
   const cart = useCart()

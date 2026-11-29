@@ -1,8 +1,6 @@
-import type { PromoLike } from "./money"
+import type { PromoCheck, PromoLike } from "../types"
 
-export type PromoCheck =
-  | { ok: true; promo: PromoLike }
-  | { ok: false; reason: "UNKNOWN" | "INACTIVE" | "NOT_STARTED" | "EXPIRED" | "MIN_ORDER" }
+export type { PromoCheck }
 
 export const PROMO_MESSAGE: Record<Exclude<PromoCheck, { ok: true }>["reason"], string> = {
   UNKNOWN: "Kode promo tidak ditemukan.",
@@ -12,11 +10,6 @@ export const PROMO_MESSAGE: Record<Exclude<PromoCheck, { ok: true }>["reason"], 
   MIN_ORDER: "Belum mencapai minimum belanja untuk promo ini.",
 }
 
-/**
- * Judges a promo against the current cart. Deliberately narrow reasons so the
- * cashier can tell the customer exactly why it failed. `now` is required here
- * because this runs in a Server Action, where a real clock is available.
- */
 export function checkPromo(
   promo: PromoLike | null,
   subtotal: number,

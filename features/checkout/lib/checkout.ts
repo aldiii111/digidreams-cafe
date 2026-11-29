@@ -1,6 +1,6 @@
 import type { PrismaClient } from "@/lib/generated/prisma/client"
 import { computeTotals, type PromoLike, type Totals } from "@/lib/money"
-import { checkPromo, PROMO_MESSAGE } from "@/lib/promo"
+import { checkPromo, PROMO_MESSAGE } from "@/features/promo/lib/promo"
 
 export type PaymentMethod = "CASH" | "QRIS"
 
@@ -20,11 +20,6 @@ export function formatInvoice(year: number, sequence: number): string {
   return `INV-${year}-${String(sequence).padStart(3, "0")}`
 }
 
-/**
- * The single trusted write path. Prices, stock and the promo are re-read from
- * the database inside one transaction, so a client can only choose *what* to
- * buy — never the price it pays or the stock it consumes.
- */
 export async function checkout(
   db: PrismaClient,
   input: CheckoutInput,
@@ -93,8 +88,6 @@ export async function checkout(
   const year = now.getFullYear()
 
   return db.$transaction(async (tx) => {
-    // Re-check stock inside the transaction so a concurrent sale cannot slip in
-    // between the read above and the decrement below.
     for (const line of lines) {
       const { stock, name } = byId.get(line.productId)!
       const updated = await tx.product.updateMany({

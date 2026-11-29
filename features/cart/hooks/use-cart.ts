@@ -3,11 +3,11 @@
 import { useState } from "react"
 import { addToCart, setQuantity } from "@/features/cart/lib/cart"
 import type { CartLineState, CartProduct } from "@/features/cart/types"
-import type { PromoLike } from "@/lib/money"
+import type { ActivePromo, PromoLike } from "@/features/promo/types"
 
 type CartState = {
   lines: CartLineState[]
-  promo: { code: string; data: PromoLike } | null
+  promo: ActivePromo | null
 }
 
 export function useCartState() {

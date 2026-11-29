@@ -19,7 +19,6 @@ export type Catalog = {
 }
 
 export async function getCatalog(): Promise<Catalog> {
-  // Stock changes with every sale, so the catalog is request-time data.
   await connection()
   const [categories, products] = await Promise.all([
     prisma.category.findMany({ orderBy: { id: "asc" }, select: { slug: true, name: true } }),
