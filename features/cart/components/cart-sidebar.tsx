@@ -1,13 +1,17 @@
 "use client"
 
 import { useMemo, useState } from "react"
+import { ScrollArea } from "@/components/ui/scroll-area"
+import { Separator } from "@/components/ui/separator"
 import { computeTotals } from "@/lib/money"
 import { revalidatePromo } from "@/lib/promo-revalidate"
 import { useCart } from "@/features/cart/context/cart-context"
 import { PaymentBar } from "@/features/checkout/components/payment-bar"
 import { ReceiptModal } from "@/features/receipt/components/receipt-modal"
 import type { ReceiptView } from "@/features/receipt/action/queries"
-import { CartBody, CartMobileBar } from "./cart-panel"
+import { CartItem } from "./cart-item"
+import { CartList } from "./cart-list"
+import { CartMobileBar } from "./cart-mobile"
 import { CartSummary } from "./cart-summary"
 import { PromoForm } from "./promo-form"
 
@@ -48,6 +52,19 @@ export function CartSidebar() {
     </div>
   )
 
+  const isEmpty = cart.lines.length === 0
+  const itemCount = cart.lines.reduce((n, l) => n + l.quantity, 0)
+
+  const cartItems = cart.lines.map((line) => (
+    <CartItem
+      key={line.product.id}
+      line={line}
+      onIncrement={() => cart.increment(line.product.id)}
+      onDecrement={() => cart.decrement(line.product.id)}
+      onRemove={() => cart.remove(line.product.id)}
+    />
+  ))
+
   return (
     <>
       <aside
@@ -57,18 +74,32 @@ export function CartSidebar() {
         <div className="mb-2 flex items-baseline justify-between">
           <h2 className="text-sm font-semibold">Keranjang</h2>
           <span className="text-xs text-muted-foreground tabular-nums">
-            {cart.lines.reduce((n, l) => n + l.quantity, 0)} item
+            {itemCount} item
           </span>
         </div>
-        <CartBody cart={cart} footer={footer(true)} />
+        <div className="flex min-h-0 flex-1 flex-col">
+          {isEmpty ? (
+            <CartList isEmpty />
+          ) : (
+            <>
+              <ScrollArea className="min-h-0 flex-1 overflow-hidden">
+                <CartList isEmpty={false}>{cartItems}</CartList>
+              </ScrollArea>
+              <Separator className="my-2 shrink-0" />
+              <div className="shrink-0 pb-1">{footer(true)}</div>
+            </>
+          )}
+        </div>
       </aside>
 
       <CartMobileBar
-        cart={cart}
+        itemCount={itemCount}
         total={totals.total}
         promoSlot={promoForm}
         footer={footer(false)}
-      />
+      >
+        {cartItems}
+      </CartMobileBar>
 
       <ReceiptModal receipt={paidReceipt} onClose={() => setPaidReceipt(null)} />
     </>

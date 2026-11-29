@@ -1,24 +1,26 @@
-"use client";
+"use client"
 
-import Image from "next/image";
-import { Minus, Plus, Trash2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { formatRupiah } from "@/lib/format";
-import type { CartLineState } from "@/features/cart/types";
+import Image from "next/image"
+import { Minus, Plus, Trash2 } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { formatRupiah } from "@/lib/format"
+import type { CartLineState } from "@/features/cart/types"
 
-export function CartLineRow({
+export interface CartItemProps {
+  line: CartLineState
+  onIncrement: () => void
+  onDecrement: () => void
+  onRemove: () => void
+}
+
+export function CartItem({
   line,
   onIncrement,
   onDecrement,
   onRemove,
-}: {
-  line: CartLineState;
-  onIncrement: () => void;
-  onDecrement: () => void;
-  onRemove: () => void;
-}) {
-  const { product, quantity } = line;
-  const atMax = quantity >= product.stock;
+}: CartItemProps) {
+  const { product, quantity } = line
+  const atMax = quantity >= product.stock
 
   return (
     <li className="flex items-center gap-2.5 py-2.5">
@@ -69,8 +71,8 @@ export function CartLineRow({
         </Button>
       </div>
 
-      <div className="flex shrink-0 min-w-[5rem] flex-col items-end gap-0.5">
-        <span className="text-[13px] font-semibold tabular-nums text-right">
+      <div className="flex min-w-[5rem] shrink-0 flex-col items-end gap-0.5">
+        <span className="text-right text-[13px] font-semibold tabular-nums">
           {formatRupiah(product.price * quantity)}
         </span>
         <Button
@@ -84,5 +86,5 @@ export function CartLineRow({
         </Button>
       </div>
     </li>
-  );
+  )
 }

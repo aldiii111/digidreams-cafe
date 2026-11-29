@@ -1,32 +1,33 @@
-"use client"
+import type * as React from "react"
+import { cn } from "@/lib/utils"
 
-import type { ProductView } from "@/features/catalog/action/queries"
-import { ProductCard } from "./product-card"
-import { useCart } from "@/features/cart/context/cart-context"
+export interface ProductGridProps {
+  children?: React.ReactNode
+  isEmpty: boolean
+  className?: string
+}
 
-export function ProductGrid({ products }: { products: ProductView[] }) {
-  const cart = useCart()
-
-  if (products.length === 0) {
+/**
+ * ProductGrid renders the empty state when no products match,
+ * or wraps the grid of product item children.
+ */
+export function ProductGrid({ children, isEmpty, className }: ProductGridProps) {
+  if (isEmpty) {
     return (
-      <div className="flex h-40 items-center justify-center rounded-xl border border-dashed text-sm text-muted-foreground">
+      <div
+        className={cn(
+          "flex h-40 items-center justify-center rounded-xl border border-dashed text-sm text-muted-foreground",
+          className,
+        )}
+      >
         Tidak ada menu yang cocok.
       </div>
     )
   }
 
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
-      {products.map((product, i) => (
-        <li key={product.id} className="h-full">
-          <ProductCard
-            product={product}
-            inCart={cart.quantityOf(product.id)}
-            onAdd={() => cart.add(product)}
-            priority={i < 4}
-          />
-        </li>
-      ))}
+    <ul className={cn("grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4", className)}>
+      {children}
     </ul>
   )
 }

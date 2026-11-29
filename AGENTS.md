@@ -21,3 +21,10 @@ Five canonical roles, default strings: `needs-triage`, `needs-info`, `ready-for-
 ### Domain docs
 
 Single-context: `GLOSSARY.md` + `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+
+### Component Composition: Cart & List Pattern
+
+When designing cart and list components (e.g. `features/cart/components/`):
+- **List Presenter (`CartList`)**: Focuses exclusively on empty state and wrapping children (`{ children, isEmpty }`). Do not map items or bind directly to global cart state inside `CartList`.
+- **Item Presenter (`CartItem`)**: Focuses on rendering a single line item, quantity controls, and line totals.
+- **Parent Container (`CartSidebar` / Screen)**: Owns cart data mapping (`cart.lines.map(...)`), scroll container (`ScrollArea`), and overall layout composition.

@@ -11,7 +11,7 @@ export default function PosLayout({ children }: { children: React.ReactNode }) {
           data-print="hide"
           className="mx-auto flex w-full min-h-0 max-w-7xl flex-1 flex-col overflow-hidden px-4 py-4"
         >
-          <div className="grid min-h-0 flex-1 gap-5 pb-[76px] lg:grid-cols-[1fr_360px] lg:pb-0">
+          <div className="grid min-h-0 flex-1 gap-5 lg:grid-cols-[1fr_360px]">
             <section aria-label="Katalog menu" className="flex min-h-0 min-w-0 flex-col">
               {children}
             </section>
