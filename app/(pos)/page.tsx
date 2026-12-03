@@ -1,5 +1,5 @@
 import { Suspense } from "react"
-import { getCatalog } from "@/features/catalog/action/queries"
+import { getCatalog } from "@/features/catalog/data/queries"
 import { CatalogScreen } from "@/features/catalog/components/catalog-screen"
 
 async function Catalog() {

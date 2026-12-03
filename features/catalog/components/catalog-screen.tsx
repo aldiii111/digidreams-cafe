@@ -1,10 +1,9 @@
 "use client"
 
-import { useDeferredValue, useMemo, useState } from "react"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { cn } from "@/lib/utils"
-import type { Catalog } from "@/features/catalog/action/queries"
-import { filterProducts, ALL } from "@/features/catalog/lib/filter"
+import type { Catalog } from "@/features/catalog/types"
+import { useCatalogFilter } from "@/features/catalog/hooks/use-catalog-filter"
 import { useCart } from "@/features/cart/context/cart-context"
 import { CatalogHeader } from "./catalog-header"
 import { ProductCard } from "./product-card"
@@ -12,14 +11,7 @@ import { ProductGrid } from "./product-grid"
 
 export function CatalogScreen({ catalog }: { catalog: Catalog }) {
   const cart = useCart()
-  const [query, setQuery] = useState("")
-  const [category, setCategory] = useState<string>(ALL)
-  const deferredQuery = useDeferredValue(query)
-
-  const visible = useMemo(
-    () => filterProducts(catalog.products, category, deferredQuery),
-    [catalog.products, category, deferredQuery],
-  )
+  const { query, setQuery, category, setCategory, visible } = useCatalogFilter(catalog.products)
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">

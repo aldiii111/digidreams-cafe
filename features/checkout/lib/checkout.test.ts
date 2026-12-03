@@ -6,7 +6,8 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { PrismaClient } from "@/lib/generated/prisma/client.ts"
 import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3"
-import { checkout, formatInvoice, type CheckoutInput } from "./checkout.ts"
+import { checkout, formatInvoice } from "./checkout.ts"
+import type { CheckoutInput } from "@/features/checkout/types.ts"
 
 let dir: string
 let db: PrismaClient

@@ -1,14 +1,12 @@
 "use client"
 
-import { useState } from "react"
 import { Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { formatRupiah } from "@/lib/format"
 import { cn } from "@/lib/utils"
-import { useCart } from "@/features/cart/context/cart-context"
-import { submitOrder } from "@/features/checkout/action/actions"
-import type { PaymentMethod } from "@/features/checkout/lib/checkout"
-import type { ReceiptView } from "@/features/receipt/action/queries"
+import { useCheckout } from "@/features/checkout/hooks/use-checkout"
+import type { PaymentMethod } from "@/features/checkout/types"
+import type { ReceiptView } from "@/features/receipt/types"
 
 const METHODS: { value: PaymentMethod; label: string }[] = [
   { value: "CASH", label: "Tunai" },
@@ -24,34 +22,10 @@ export function PaymentBar({
   total: number
   onPaid: (receipt: ReceiptView) => void
 }) {
-  const cart = useCart()
-  const [method, setMethod] = useState<PaymentMethod>("CASH")
-  const [pending, setPending] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-
-  const disabled = cart.lines.length === 0 || pending
-
-  async function pay() {
-    setPending(true)
-    setError(null)
-    try {
-      const result = await submitOrder({
-        items: cart.lines.map((l) => ({ productId: l.product.id, quantity: l.quantity })),
-        promoCode: cart.promo?.code ?? null,
-        paymentMethod: method,
-      })
-      if (!result.ok) {
-        setError(result.message)
-        return
-      }
-      cart.clear()
-      onPaid(result.receipt)
-    } catch {
-      setError("Pembayaran gagal. Coba lagi.")
-    } finally {
-      setPending(false)
-    }
-  }
+  const { method, setMethod, pending, error, disabled, promoBelowMinOrder, pay } = useCheckout({
+    subtotal,
+    onPaid,
+  })
 
   return (
     <div className="flex flex-col gap-2">
@@ -90,7 +64,7 @@ export function PaymentBar({
           {error}
         </p>
       )}
-      {cart.promo && subtotal < cart.promo.data.minOrder && (
+      {promoBelowMinOrder && (
         <p className="text-xs text-muted-foreground">Promo tidak berlaku untuk total ini.</p>
       )}
     </div>

@@ -1,4 +1,4 @@
-import type { ProductView } from "@/features/catalog/action/queries"
+import type { ProductView } from "@/features/catalog/types"
 
 export const ALL = "all"
 

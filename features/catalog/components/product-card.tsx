@@ -12,7 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import type { ProductView } from "@/features/catalog/action/queries"
+import type { ProductView } from "@/features/catalog/types"
 import { formatRupiah } from "@/lib/format"
 
 export function ProductCard({

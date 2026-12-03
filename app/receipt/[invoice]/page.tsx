@@ -1,6 +1,6 @@
 import { Suspense } from "react"
 import { notFound } from "next/navigation"
-import { getReceipt } from "@/features/receipt/action/queries"
+import { getReceipt } from "@/features/receipt/data/queries"
 import { Receipt } from "@/features/receipt/components/receipt-view"
 
 export function generateStaticParams() {

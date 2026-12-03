@@ -1,12 +1,9 @@
 "use server"
 
 import { prisma } from "@/lib/db"
-import { getReceipt, type ReceiptView } from "@/features/receipt/action/queries"
-import { checkout, type CheckoutInput, type CheckoutResult, type PaymentMethod } from "../lib/checkout"
-
-export type CheckoutActionState =
-  | { ok: true; invoiceNumber: string; orderId: number; receipt: ReceiptView }
-  | { ok: false; message: string }
+import { getReceipt } from "@/features/receipt/data/queries"
+import { checkout } from "../lib/checkout"
+import type { CheckoutActionState, CheckoutInput, CheckoutResult, PaymentMethod } from "@/features/checkout/types"
 
 export async function submitOrder(input: {
   items: { productId: number; quantity: number }[]

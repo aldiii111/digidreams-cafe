@@ -10,7 +10,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import type { ReceiptView } from "@/features/receipt/action/queries"
+import type { ReceiptView } from "@/features/receipt/types"
 import { Receipt } from "./receipt-view"
 
 export function ReceiptModal({

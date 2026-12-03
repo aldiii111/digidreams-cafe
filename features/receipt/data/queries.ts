@@ -1,16 +1,6 @@
 import { connection } from "next/server"
 import { prisma } from "@/lib/db"
-
-export type ReceiptView = {
-  invoiceNumber: string
-  createdAt: Date
-  paymentMethod: string
-  subtotal: number
-  discount: number
-  tax: number
-  total: number
-  items: { name: string; quantity: number; unitPrice: number; subtotal: number }[]
-}
+import type { ReceiptView } from "@/features/receipt/types"
 
 export async function getReceipt(invoiceNumber: string): Promise<ReceiptView | null> {
   await connection()

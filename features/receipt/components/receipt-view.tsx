@@ -1,5 +1,5 @@
 import { formatRupiah } from "@/lib/format"
-import type { ReceiptView } from "@/features/receipt/action/queries"
+import type { ReceiptView } from "@/features/receipt/types"
 
 function formatDate(d: Date): string {
   return new Intl.DateTimeFormat("id-ID", {

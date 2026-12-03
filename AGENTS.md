@@ -22,9 +22,31 @@ Five canonical roles, default strings: `needs-triage`, `needs-info`, `ready-for-
 
 Single-context: `GLOSSARY.md` + `docs/adr/` at the repo root. See `docs/agents/domain.md`.
 
-### Component Composition: Cart & List Pattern
+## Architecture Conventions
 
-When designing cart and list components (e.g. `features/cart/components/`):
-- **List Presenter (`CartList`)**: Focuses exclusively on empty state and wrapping children (`{ children, isEmpty }`). Do not map items or bind directly to global cart state inside `CartList`.
-- **Item Presenter (`CartItem`)**: Focuses on rendering a single line item, quantity controls, and line totals.
-- **Parent Container (`CartSidebar` / Screen)**: Owns cart data mapping (`cart.lines.map(...)`), scroll container (`ScrollArea`), and overall layout composition.
+For full project structure, data flows, database schema, platform constraints, and test inventory, read `docs/ARCHITECTURE.md`.
+
+### Feature & Global `lib/` Boundaries
+
+- Domain code lives under `features/<domain>/` (`cart`, `catalog`, `promo`, `checkout`, `receipt`, `layout`).
+- Global `lib/` holds cross-feature infrastructure and pure utilities only (`db.ts`, `format.ts`, `money.ts`, `utils.ts`, `generated/`); dependencies flow strictly `app -> features -> lib`.
+
+### Component Composition: Item – List – Parent
+
+Apply to list and grid UIs (e.g. `CartItem`/`CartList`/`CartSidebar`/`CartMobileBar`, `ProductCard`/`ProductGrid`/`CatalogScreen`):
+- **Item Presenter**: Pure UI for a single item with explicit callback props; keeps global context out of item components.
+- **List Presenter**: Pure presenter accepting `{ children, isEmpty, className }` for empty state and list/grid wrapper only; parent containers own `.map(...)`, global state, and `ScrollArea`.
+- **Parent Container**: Owns data mapping, `ScrollArea`, state/context wiring, and overall layout composition.
+
+### Feature Layers
+
+- `types.ts`: Domain and view types imported by UI, `lib/`, `hooks/`, `data/`, and `action/` so client code imports types without touching server files.
+- `data/queries.ts`: Server-only read queries using `await connection()` and `prisma` (no `"use server"`).
+- `action/actions.ts`: `"use server"` mutations and server validations callable from client code.
+- `lib/`: Pure, framework-free domain logic with co-located `*.test.ts` (run by `pnpm test`).
+- `hooks/`: `"use client"` stateful React hooks encapsulating feature state or Server Action orchestration (`use-cart.ts`, `use-catalog-filter.ts`, `use-checkout.ts`).
+- `context/`: Thin React Context providers wiring a feature hook across a route layout (`cart-context.tsx`).
+
+### Code Style
+
+- Keep `app/`, `features/`, and `lib/` free of prose and JSDoc comments (retain compiler or linter pragmas only when needed).

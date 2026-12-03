@@ -1,20 +1,9 @@
 import type { PrismaClient } from "@/lib/generated/prisma/client"
-import { computeTotals, type PromoLike, type Totals } from "@/lib/money"
+import { computeTotals, type PromoLike } from "@/lib/money"
 import { checkPromo, PROMO_MESSAGE } from "@/features/promo/lib/promo"
-
-export type PaymentMethod = "CASH" | "QRIS"
+import type { CheckoutInput, CheckoutResult, PaymentMethod } from "@/features/checkout/types"
 
 export const PAYMENT_METHODS: PaymentMethod[] = ["CASH", "QRIS"]
-
-export type CheckoutInput = {
-  items: { productId: number; quantity: number }[]
-  promoCode: string | null
-  paymentMethod: PaymentMethod
-}
-
-export type CheckoutResult =
-  | { ok: true; order: { id: number; invoiceNumber: string; totals: Totals; paymentMethod: PaymentMethod } }
-  | { ok: false; error: "EMPTY_CART" | "UNKNOWN_PRODUCT" | "INSUFFICIENT_STOCK" | "PROMO_REJECTED"; message: string; productId?: number }
 
 export function formatInvoice(year: number, sequence: number): string {
   return `INV-${year}-${String(sequence).padStart(3, "0")}`
