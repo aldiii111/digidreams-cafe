@@ -37,7 +37,7 @@ Single-source-of-truth technical reference for **DigiDreams Mini-POS** (`digidre
 
 1. **Next.js `cacheComponents: true` & `await connection()`**:
    - Because `next.config.ts` enables `cacheComponents: true` and `partialPrefetching: true`, any uncached database read during rendering fails the build (`Route "..." encountered uncached or runtime data during prerendering`) unless it opts into request-time execution.
-   - Every server query in `data/queries.ts` (`getCatalog` in `features/catalog/data/queries.ts`, `getReceipt` in `features/receipt/data/queries.ts`) calls `await connection()` from `next/server` before touching `prisma`.
+   - Every server query in `action/queries.ts` (`getCatalog` in `features/catalog/action/queries.ts`, `getReceipt` in `features/receipt/action/queries.ts`) calls `await connection()` from `next/server` before touching `prisma`.
    - Async Server Components calling those queries are wrapped in `<Suspense>` (`<Catalog />` in `app/(pos)/page.tsx` and `<ReceiptContent />` in `app/receipt/[invoice]/page.tsx`).
    - Dynamic routes under `cacheComponents: true` require `generateStaticParams` at build time: `app/receipt/[invoice]/page.tsx` exports `generateStaticParams()` returning a placeholder `[{ invoice: "INV-0000-000" }]`.
 
@@ -125,7 +125,7 @@ Shared UI primitives generated via `shadcn` (`base-nova` style) over `@base-ui/r
 | File | Layer | Primary Exports |
 | --- | --- | --- |
 | `features/catalog/types.ts` | Types | `ProductView`, `Catalog` |
-| `features/catalog/data/queries.ts` | Server Queries | `getCatalog(): Promise<Catalog>` (calls `await connection()`) |
+| `features/catalog/action/queries.ts` | Server Queries | `getCatalog(): Promise<Catalog>` (calls `await connection()`) |
 | `features/catalog/lib/filter.ts` | Pure Logic | `ALL` (`"all"`), `filterProducts(products, categorySlug, query)` |
 | `features/catalog/lib/filter.test.ts` | Unit Tests | 6 tests for `filterProducts` |
 | `features/catalog/hooks/use-catalog-filter.ts` | Hook (`"use client"`) | `useCatalogFilter(products)` (`useDeferredValue` on search query) |
@@ -162,7 +162,7 @@ Shared UI primitives generated via `shadcn` (`base-nova` style) over `@base-ui/r
 | File | Layer | Primary Exports |
 | --- | --- | --- |
 | `features/receipt/types.ts` | Types | `ReceiptView` |
-| `features/receipt/data/queries.ts` | Server Queries | `getReceipt(invoiceNumber)` (calls `await connection()`) |
+| `features/receipt/action/queries.ts` | Server Queries | `getReceipt(invoiceNumber)` (calls `await connection()`) |
 | `features/receipt/components/receipt-view.tsx` | Presenter | `Receipt` |
 | `features/receipt/components/receipt-modal.tsx` | Dialog (`"use client"`) | `ReceiptModal` |
 
@@ -206,8 +206,8 @@ app/  ──▶  features/<domain>/  ──▶  lib/
 
 | File / Folder | Contract |
 | --- | --- |
-| `types.ts` | Pure TypeScript types/interfaces imported by UI, `lib/`, `hooks/`, `data/`, and `action/`. Keeps client code decoupled from server-only files. |
-| `data/queries.ts` | Server-only read functions using `await connection()` and `prisma`. **Never** add `"use server"` to read queries. |
+| `types.ts` | Pure TypeScript types/interfaces imported by UI, `lib/`, `hooks/`, and `action/`. Keeps client code decoupled from server-only files. |
+| `action/queries.ts` | Server-only read functions using `await connection()` and `prisma`. **Never** add `"use server"` to read queries. |
 | `action/actions.ts` | `"use server"` mutations and server validations callable from Client Components. |
 | `lib/` | Pure, framework-free domain logic (`*.ts`) with co-located `*.test.ts` unit/integration tests. |
 | `hooks/` | `"use client"` React hooks encapsulating local state or Server Action orchestration (`use-cart.ts`, `use-catalog-filter.ts`, `use-checkout.ts`). |
@@ -262,7 +262,7 @@ Defined in `prisma/schema.prisma` (SQLite):
 ### A. Catalog Load & Filter Flow
 
 1. `app/(pos)/page.tsx` renders `<Suspense>` around async `<Catalog />`.
-2. `getCatalog()` (`features/catalog/data/queries.ts`) calls `await connection()`, fetches `categories` (ordered by `id asc`) and `products` (ordered by `categoryId asc, name asc`), and flattens `category` into `categorySlug` and `categoryName` (`ProductView`).
+2. `getCatalog()` (`features/catalog/action/queries.ts`) calls `await connection()`, fetches `categories` (ordered by `id asc`) and `products` (ordered by `categoryId asc, name asc`), and flattens `category` into `categorySlug` and `categoryName` (`ProductView`).
 3. `CatalogScreen` (`features/catalog/components/catalog-screen.tsx`) binds `useCart()` and `useCatalogFilter(catalog.products)`.
 4. `useCatalogFilter` uses `useDeferredValue(query)` and `filterProducts(products, category, deferredQuery)` (`ALL = "all"`, case-insensitive substring match on `product.name` with `.trim()`).
 5. `CatalogScreen` maps `visible` onto `<ProductGrid>` / `<ProductCard>`, passing `inCart={cart.quantityOf(product.id)}` so `available = product.stock - inCart` disables adding past available stock and opens the product detail dialog on image click.
@@ -377,7 +377,7 @@ When adding a new domain feature:
 
 1. **Check `GLOSSARY.md` & `DESIGN.md`** first so naming and UI tokens match existing conventions.
 2. **Create `features/<domain>/types.ts`** for shared DTOs/view models so client components never import server files.
-3. **Add server reads in `features/<domain>/data/queries.ts`** (always start with `await connection()` and import `prisma` from `@/lib/db`; **no** `"use server"`). Wrap calling Server Components in `<Suspense>`.
+3. **Add server reads in `features/<domain>/action/queries.ts`** (always start with `await connection()` and import `prisma` from `@/lib/db`; **no** `"use server"`). Wrap calling Server Components in `<Suspense>`.
 4. **Add mutations in `features/<domain>/action/actions.ts`** with `"use server"` at the top; validate all inputs and re-read authoritative prices/stock/rules on the server.
 5. **Put pure logic in `features/<domain>/lib/*.ts`** with co-located `*.test.ts` files imported with `.ts` extensions (`node:test` + `node:assert/strict`). Keep `lib/` free of React and Next.js imports.
 6. **Add stateful client logic in `features/<domain>/hooks/use-*.ts`** (`"use client"`) and route-level shared state in `features/<domain>/context/*-context.tsx` when multiple subtrees need it.

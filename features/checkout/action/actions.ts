@@ -1,7 +1,7 @@
 "use server"
 
 import { prisma } from "@/lib/db"
-import { getReceipt } from "@/features/receipt/data/queries"
+import { getReceipt } from "@/features/receipt/action/queries"
 import { checkout } from "../lib/checkout"
 import type { CheckoutActionState, CheckoutInput, CheckoutResult, PaymentMethod } from "@/features/checkout/types"
 

@@ -40,8 +40,8 @@ Apply to list and grid UIs (e.g. `CartItem`/`CartList`/`CartSidebar`/`CartMobile
 
 ### Feature Layers
 
-- `types.ts`: Domain and view types imported by UI, `lib/`, `hooks/`, `data/`, and `action/` so client code imports types without touching server files.
-- `data/queries.ts`: Server-only read queries using `await connection()` and `prisma` (no `"use server"`).
+- `types.ts`: Domain and view types imported by UI, `lib/`, `hooks/`, and `action/` so client code imports types without touching server files.
+- `action/queries.ts`: Server-only read queries using `await connection()` and `prisma` (no `"use server"`).
 - `action/actions.ts`: `"use server"` mutations and server validations callable from client code.
 - `lib/`: Pure, framework-free domain logic with co-located `*.test.ts` (run by `pnpm test`).
 - `hooks/`: `"use client"` stateful React hooks encapsulating feature state or Server Action orchestration (`use-cart.ts`, `use-catalog-filter.ts`, `use-checkout.ts`).
